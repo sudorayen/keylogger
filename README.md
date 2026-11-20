@@ -5,3 +5,4 @@ one thing is that make sure that you enable input monitoring mode in system sett
 icon and navigate to /usr/local/bin/keylog and add that and turn it on and it is that easy
 and the keystrokes get saved to your downloads folder
 also make sure to open the .sh file with terminal or terminal emulator for it actually work
+and if it says not enough permissions open terminal type "chmod -R u+x /path/to/folder" to fix
