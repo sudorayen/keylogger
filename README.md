@@ -1,4 +1,4 @@
-# keylog
+# keylogger
 macos root level keylogger (can log sudo, password prompts and like everything)
 instructions are very easy by clicking two buttons
 one thing is that make sure that you enable input monitoring mode in system setting goto privacy and security tab in settings then click "input monitoring" then click the "+"
