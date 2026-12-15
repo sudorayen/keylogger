@@ -47,12 +47,12 @@ macOS 10.15+ requires this for any process reading HID keyboards.
 
 ## Step 4 — Install the launchd daemon (auto-start, root, survives reboot)
 ```bash
-sudo tee /Library/LaunchDaemons/com.ollie.keylog.plist >/dev/null <<'EOF'
+sudo tee /Library/LaunchDaemons/com.sudorayen.keylog.plist >/dev/null <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>Label</key><string>com.ollie.keylog</string>
+    <key>Label</key><string>com.sudorayen.keylog</string>
     <key>ProgramArguments</key>
     <array>
         <string>/usr/local/bin/keylog</string>
@@ -65,7 +65,7 @@ sudo tee /Library/LaunchDaemons/com.ollie.keylog.plist >/dev/null <<'EOF'
 </dict>
 </plist>
 EOF
-sudo launchctl load /Library/LaunchDaemons/com.ollie.keylog.plist
+sudo launchctl load /Library/LaunchDaemons/com.sudorayen.keylog.plist
 ```
 
 ## Step 5 — Verify
@@ -85,8 +85,8 @@ bash ~/Downloads/adadas/uninstall.sh # remove everything
 
 ## Uninstall (manual)
 ```bash
-sudo launchctl unload /Library/LaunchDaemons/com.ollie.keylog.plist
-sudo rm /Library/LaunchDaemons/com.ollie.keylog.plist \
+sudo launchctl unload /Library/LaunchDaemons/com.sudorayen.keylog.plist
+sudo rm /Library/LaunchDaemons/com.sudorayen.keylog.plist \
        /usr/local/bin/keylog \
        ~/Downloads/keylog.log
 ```
@@ -99,7 +99,7 @@ sudo rm /Library/LaunchDaemons/com.ollie.keylog.plist \
 | No arm64 binary | You're on Intel; rebuild is fine, IOKit is universal |
 | Gaming keyboard not captured | Non-standard report descriptor — extend `report_callback` to parse per-device descriptors |
 | On-screen keyboard input missing | Expected — no HID event generated |
-| Log not updating after reboot | launchd plist not loaded — `sudo launchctl load /Library/LaunchDaemons/com.ollie.keylog.plist` |
+| Log not updating after reboot | launchd plist not loaded — `sudo launchctl load /Library/LaunchDaemons/com.sudorayen.keylog.plist` |
 
 ## Notes
 - Log lives at `~/Downloads/keylog.log`, mode 0644 (readable without sudo).
