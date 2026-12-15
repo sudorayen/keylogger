@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # uninstall.sh — remove the keylogger completely
 set -euo pipefail
-PLIST=/Library/LaunchDaemons/com.ollie.keylog.plist
+PLIST=/Library/LaunchDaemons/com.sudorayen.keylog.plist
 BIN=/usr/local/bin/keylog
 LOG="$HOME/Downloads/keylog.log"
 
 echo "[*] stopping daemon..."
-sudo launchctl unload "$PLIST" 2>/dev/null || sudo launchctl stop com.ollie.keylog 2>/dev/null || true
+sudo launchctl unload "$PLIST" 2>/dev/null || sudo launchctl stop com.sudorayen.keylog 2>/dev/null || true
 
 echo "[*] removing files..."
 sudo rm -f "$PLIST" "$BIN" "$LOG"
